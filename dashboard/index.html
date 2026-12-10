@@ -27,96 +27,104 @@
 
 <main class="shell" id="board" aria-busy="true">
   <section class="lede" aria-labelledby="lede-title">
-    <div>
-      <h1 id="lede-title">The next token, before it exists.</h1>
-      <p id="lede-text">Every protocol on this board records no token, yet locks real value. Token Radar
-      scores each one by the market's own yardstick — the median FDV/TVL of live tokens in its
-      category — then adjusts for seven-day growth, age and chain reach. The watchlist is the
-      floor: protocols with at least $50M of TVL and no token on record. The early radar adds
-      every other rankable pre-token protocol below that floor. Implied value is a model
-      estimate, not a promise of a launch or a price.</p>
-    </div>
-    <dl class="facts" id="facts">
-      <div class="fact"><dt>Watchlist covered</dt><dd id="stat-watchlist">—</dd></div>
-      <div class="fact"><dt>Pre-token rows scored</dt><dd id="stat-board">—</dd></div>
-      <div class="fact"><dt>Total implied value</dt><dd id="stat-total">—</dd></div>
-      <div class="fact"><dt>Top category by implied value</dt><dd id="stat-topcat">—</dd></div>
-      <div class="fact"><dt>Live-token protocols set aside</dt><dd id="stat-live">—</dd></div>
-    </dl>
+    <p class="kicker">Pre-token radar · Model radar-2</p>
+    <h1 id="lede-title">Rank the launch before it happens.</h1>
+    <p id="lede-text">Every protocol on this board records no token, yet locks real value. Token Radar
+    scores each one by the market's own yardstick — the median FDV/TVL of live tokens in its
+    category — then adjusts for seven-day growth, age and chain reach. The watchlist is the
+    floor: protocols with at least $50M of TVL and no token on record. Implied value is a model
+    estimate, not a promise of a launch or a price.</p>
   </section>
 
-  <section class="spotlight" aria-labelledby="spotlight-title">
-    <div class="section-head">
-      <h2 id="spotlight-title">Top 10 spotlight</h2>
-      <span class="sub">The strongest implied values on the board — select one for its model and farm plan.</span>
-    </div>
-    <ol class="spot-strip" id="spot-strip"></ol>
-  </section>
+  <dl class="facts" id="facts">
+    <div class="fact"><dt>Watchlist covered</dt><dd id="stat-watchlist">—</dd></div>
+    <div class="fact"><dt>Pre-token rows scored</dt><dd id="stat-board">—</dd></div>
+    <div class="fact"><dt>Total implied value</dt><dd id="stat-total">—</dd></div>
+    <div class="fact"><dt>Top category by implied value</dt><dd id="stat-topcat">—</dd></div>
+    <div class="fact"><dt>Live-token protocols set aside</dt><dd id="stat-live">—</dd></div>
+  </dl>
 
-  <section class="controls" aria-label="Board controls">
-    <div class="field field-search">
-      <label for="q">Search</label>
-      <input type="search" id="q" placeholder="Name, category or chain…" autocomplete="off">
-    </div>
-    <div class="field">
-      <label for="category">Category</label>
-      <select id="category"></select>
-    </div>
-    <div class="field">
-      <label for="chain">Chain</label>
-      <select id="chain"></select>
-    </div>
-    <div class="field">
-      <label for="sort">Sort by</label>
-      <select id="sort">
-        <option value="implied">Implied value</option>
-        <option value="tvl">TVL</option>
-        <option value="growth">7-day growth</option>
-        <option value="age">Age</option>
-        <option value="name">Name</option>
-      </select>
-    </div>
-    <label class="toggle" for="watchlist-only">
-      <input type="checkbox" id="watchlist-only">
-      <span>Watchlist only</span>
-    </label>
-    <div class="tabs" role="group" aria-label="Token status">
-      <button type="button" id="tab-pre" aria-pressed="true">Pre-token</button>
-      <button type="button" id="tab-live" aria-pressed="false">Live token</button>
-    </div>
-    <span class="count" id="count" role="status"></span>
-  </section>
+  <div class="layout">
+    <aside class="rail" aria-label="Board filters">
+      <section class="controls" aria-label="Board controls">
+        <div class="field field-search">
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="Name, category or chain…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+        <div class="field">
+          <label for="chain">Chain</label>
+          <select id="chain"></select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="implied">Implied value</option>
+            <option value="tvl">TVL</option>
+            <option value="growth">7-day growth</option>
+            <option value="age">Age</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <label class="toggle" for="watchlist-only">
+          <input type="checkbox" id="watchlist-only">
+          <span>Watchlist only</span>
+        </label>
+        <div class="tabs" role="group" aria-label="Token status">
+          <button type="button" id="tab-pre" aria-pressed="true">Pre-token</button>
+          <button type="button" id="tab-live" aria-pressed="false">Live token</button>
+        </div>
+        <span class="count" id="count" role="status"></span>
+      </section>
+      <p class="rail-note">Filters narrow the board. Select any row — or a podium card — for its
+      model breakdown and farm plan.</p>
+    </aside>
 
-  <section class="panel" id="board-panel" aria-label="Ranked board">
-    <div class="table-wrap" id="table-wrap"></div>
-  </section>
+    <div class="maincol">
+      <section class="spotlight" aria-labelledby="spotlight-title">
+        <div class="section-head">
+          <h2 id="spotlight-title">Top 3 podium</h2>
+          <span class="sub">The strongest implied values on the board — select one for its model and farm plan.</span>
+        </div>
+        <div class="podium" id="podium"></div>
+        <ol class="next-list" id="next-list"></ol>
+      </section>
 
-  <section class="panel methodology" id="methodology" aria-labelledby="method-title">
-    <h2 id="method-title">Methodology</h2>
-    <p class="sub">One function scores every row. No protocol name is special-cased, and no row is
-    hand-picked. The multiple is the market's own: the median FDV/TVL of live-token protocols
-    in the same category — never a flat house constant.</p>
-    <div class="formula" id="formula"></div>
-    <div class="method-grid">
-      <div>
-        <h3>What each input means</h3>
-        <ul class="method-list">
-          <li><b>TVL</b> — total value locked, from the snapshot.</li>
-          <li><b>Category multiple</b> — median market-cap/TVL of live tokens in the category
-          (at least 3 comparables), else the global median. See the table.</li>
-          <li><b>Growth</b> — seven-day TVL change, clamped to −60%…+120%, weighted by 0.5.</li>
-          <li><b>Maturity</b> — 0.6 plus up to 0.4 for age, capped at 3 years; a protocol whose
-          listing date is unknown is scored at 365 days.</li>
-          <li><b>Chain factor</b> — +2% per extra chain, capped at +8% (4 extra chains).</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Comparables by category</h3>
-        <div class="table-wrap slim" id="comps-wrap"></div>
-        <p class="sub" id="fallback-note"></p>
-      </div>
+      <section class="panel" id="board-panel" aria-label="Ranked board">
+        <div class="table-wrap" id="table-wrap"></div>
+      </section>
+
+      <section class="panel methodology" id="methodology" aria-labelledby="method-title">
+        <h2 id="method-title">Methodology</h2>
+        <p class="sub">One function scores every row. No protocol name is special-cased, and no row is
+        hand-picked. The multiple is the market's own: the median FDV/TVL of live-token protocols
+        in the same category — never a flat house constant.</p>
+        <div class="formula" id="formula"></div>
+        <div class="method-grid">
+          <div>
+            <h3>What each input means</h3>
+            <ul class="method-list">
+              <li><b>TVL</b> — total value locked, from the snapshot.</li>
+              <li><b>Category multiple</b> — median market-cap/TVL of live tokens in the category
+              (at least 3 comparables), else the global median. See the table.</li>
+              <li><b>Growth</b> — seven-day TVL change, clamped to −60%…+120%, weighted by 0.5.</li>
+              <li><b>Maturity</b> — 0.6 plus up to 0.4 for age, capped at 3 years; a protocol whose
+              listing date is unknown is scored at 365 days.</li>
+              <li><b>Chain factor</b> — +2% per extra chain, capped at +8% (4 extra chains).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Comparables by category</h3>
+            <div class="table-wrap slim" id="comps-wrap"></div>
+            <p class="sub" id="fallback-note"></p>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer class="foot">

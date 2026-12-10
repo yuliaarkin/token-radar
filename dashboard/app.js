@@ -234,22 +234,36 @@
     $('stat-topcat').innerHTML = esc(topCat) + ' <span class="sub">' + esc(fmtUsd(byCat[topCat])) + '</span>';
     $('stat-live').textContent = String(DATA.live_size);
 
-    // Spotlight: the top 10 by rank.
-    var strip = $('spot-strip');
-    strip.textContent = '';
-    DATA.rows.slice(0, 10).forEach(function (r) {
-      var li = el('li', null, el('button', {
-        type: 'button', class: 'spot',
+    // Spotlight: top 3 as a podium (2nd, 1st, 3rd across), ranks 4-10 as a compact row.
+    var podium = $('podium');
+    podium.textContent = '';
+    var top3 = [DATA.rows[1], DATA.rows[0], DATA.rows[2]];
+    var podiumCls = ['podium-2', 'podium-1', 'podium-3'];
+    top3.forEach(function (r, i) {
+      podium.appendChild(el('button', {
+        type: 'button', class: 'podium-card ' + podiumCls[i],
         onclick: function () { openDetail(r.slug); },
         'aria-label': 'Rank ' + r.rank + ': ' + r.name + ', implied value ' + fmtUsd(r.implied_value_usd)
       },
-        el('span', { class: 'rank', text: '#' + r.rank }),
-        el('span', { class: 'spot-name', text: r.name }),
-        el('span', { class: 'spot-cat', text: r.category || 'Other' }),
-        el('span', { class: 'spot-val', text: fmtUsd(r.implied_value_usd) }),
-        el('span', { class: 'spot-tvl', text: 'TVL ' + fmtUsd(r.tvl_usd) + ' · 7d ' + fmtPct(r.change_7d) })
+        el('span', { class: 'podium-rank', text: '#' + r.rank }),
+        el('span', { class: 'podium-name', text: r.name }),
+        el('span', { class: 'podium-cat', text: r.category || 'Other' }),
+        el('span', { class: 'podium-val', text: fmtUsd(r.implied_value_usd) }),
+        el('span', { class: 'podium-tvl', text: 'TVL ' + fmtUsd(r.tvl_usd) + ' · 7d ' + fmtPct(r.change_7d) })
       ));
-      strip.appendChild(li);
+    });
+    var next = $('next-list');
+    next.textContent = '';
+    DATA.rows.slice(3, 10).forEach(function (r) {
+      next.appendChild(el('li', null, el('button', {
+        type: 'button', class: 'next-card',
+        onclick: function () { openDetail(r.slug); },
+        'aria-label': 'Rank ' + r.rank + ': ' + r.name + ', implied value ' + fmtUsd(r.implied_value_usd)
+      },
+        el('span', { class: 'next-rank', text: '#' + r.rank }),
+        el('span', { class: 'next-name', text: r.name }),
+        el('span', { class: 'next-val', text: fmtUsd(r.implied_value_usd) })
+      )));
     });
 
     // Methodology formula, with the model's own constants.
@@ -389,13 +403,13 @@
       },
         el('td', { class: 'num rank-cell' + (r.rank <= 3 ? ' top3' : ''), text: String(r.rank) }),
         nameCell(r),
+        el('td', null, el('div', { class: 'implied' },
+          el('span', { class: 'num implied-val', text: fmtUsd(r.implied_value_usd) }),
+          el('div', { class: 'bar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.max(2, Math.round((r.implied_value_usd / max) * 100)) + '%' }))
+        )),
         el('td', { class: 'num', text: fmtUsd(r.tvl_usd) }),
         growthCell(r),
         el('td', { class: 'num', text: fmtAge(r.age_days) }),
-        el('td', null, el('div', { class: 'implied' },
-          el('div', { class: 'bar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.max(2, Math.round((r.implied_value_usd / max) * 100)) + '%' })),
-          el('span', { class: 'num', text: fmtUsd(r.implied_value_usd) })
-        )),
         el('td', null, el('span', { class: 'status', text: 'records no token' }))
       );
       tbody.appendChild(tr);
@@ -406,10 +420,10 @@
       el('thead', null, el('tr', null,
         sortHeader('implied', 'Rank'),
         sortHeader('name', 'Protocol'),
+        sortHeader('implied', 'Implied value'),
         sortHeader('tvl', 'TVL'),
         sortHeader('growth', '7d'),
         sortHeader('age', 'Age'),
-        sortHeader('implied', 'Implied value'),
         el('th', { scope: 'col', text: 'Token' })
       )),
       tbody
